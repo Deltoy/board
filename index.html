@@ -398,7 +398,7 @@ function render(d) {
   // 1122 MJ '채널 밑에 새로 업로드 된 영상 바로 볼 수 있게' → ▶ 누르면 그 자리에서 재생 (한 번에 하나)
   lnk.addEventListener('click', (e) => { const b = e.target.closest('.vp'); if (!b) return; const open = b.getAttribute('aria-expanded') === 'true'; lnk.querySelectorAll('.ve').forEach((x) => x.remove()); lnk.querySelectorAll('.vp').forEach((x) => { x.setAttribute('aria-expanded', 'false'); x.textContent = '▶'; }); if (open) return; b.setAttribute('aria-expanded', 'true'); b.textContent = '✕'; b.closest('.vr').insertAdjacentHTML('afterend', `<div class="ve${b.dataset.s ? ' s' : ''}"><iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&playsinline=1" title="영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`); });
   // 1114 MJ '전광판 카테고리를 나눠서 · 한 페이지가 너무 길어서 원하는 걸 바로 볼 수가 없어' → 탭 8개 (주소 #rev 처럼 바로 열림)
-  const CAT = (t) => /할 일 \d|정해 주세요/.test(t) ? 'todo' : /수익|애드센스/.test(t) ? 'rev' : /영상|유튜브|공개·제작/.test(t) ? 'yt' : /블로그|올린 글|칸 지도|방문자/.test(t) ? 'blog' : /달력|예약|해낸 일|진행/.test(t) ? 'cal' : 'stat';
+  const CAT = (t) => /할 일 \d|할 일, 한눈에|정해 주세요/.test(t) ? 'todo' : /수익|애드센스/.test(t) ? 'rev' : /영상|유튜브|공개·제작/.test(t) ? 'yt' : /블로그|올린 글|칸 지도|방문자/.test(t) ? 'blog' : /달력|예약|해낸 일|진행/.test(t) ? 'cal' : 'stat';
   const tag = (s) => { const h = s.querySelector(':scope > .hd'); s.dataset.c = h ? CAT(h.textContent) : 'stat'; };
   [...app.children].forEach((el) => { if (el.classList.contains('cols')) [...el.children].forEach(tag); else if (el.tagName === 'SECTION') tag(el); else el.dataset.c = 'todo'; });
   // 1115 MJ '전체 메뉴 없애고 홈엔 필요한 내용만 · 요약본·사용량 꼭' + '홈만 봐도 어떻게 돌아가는지 한눈에' → 🏠 홈 = 요약 카드 6개 (원본 칸은 각 탭에 그대로, 홈은 복제해서 보여 줌)
